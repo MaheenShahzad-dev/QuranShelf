@@ -9,29 +9,32 @@ class AsmaunNabi extends StatefulWidget {
   @override
   State<AsmaunNabi> createState() => _AsmaunNabiState();
 }
+
 List<String> asmaunNabiArabic = [
-"مُحَمَّدٌ", "أَحْمَدٌ", "حَامِدٌ", "مَحْمُودٌ", "قَاسِمٌ", 
-  "عَاقِبٌ", "فَاتِحٌ", "شَاهِدٌ", "حَاشِرٌ", "رَشِيدٌ", 
-  "مَشْهُودٌ", "بَشِيرٌ", "نَذِيرٌ", "دَاعٍ", "شَافٍ", 
-  "هَادٍ", "مَهْدٍ", "مَاحٍ", "مُنْجٍ", "نَاهٍ", 
-  "رَسُولٌ", "نَبِيٌّ", "أُمِّيٌّ", "تِهَامِيٌّ", "هَاشِمِيٌّ", 
-  "أَبْطَحِيٌّ", "عَزِيزٌ", "حَرِيصٌ عَلَيْكُمْ", "رَؤُوفٌ", "رَحِيمٌ", 
-  "طَهَ", "مُجْتَبَى", "طسم", "مُرْتَضَى", "حم", 
-  "مُصْطَفَى", "يٰس", "أَوْلَى", "مُزَّمِّلٌ", "وَلِيٌّ", 
-  "مُدَّثِّرٌ", "مَتِينٌ", "مُصَدِّقٌ", "طَيِّبٌ", "نَاصِرٌ", 
-  "مَنْصُورٌ", "مِصْبَاحٌ", "آمِرٌ", "حِجَازِيٌّ", "نَزَارِيٌّ", 
-  "قُرَيْشِيٌّ", "مُضَرِيٌّ", "نَبِيُّ التَّوْبَةِ", "حَافِظٌ", "كَامِلٌ", 
-  "صَادِقٌ", "أَمِينٌ", "عَبْدُ اللهِ", "كَلِيمُ اللهِ", "حَبِيبُ اللهِ", 
-  "نَجِيُّ اللهِ", "صَفِيُّ اللهِ", "خَاتَمُ الْأَنْبِيَاءِ", "حَسِيبٌ", "مُجِيبٌ", 
-  "شَكُورٌ", "مُقْتَصِدٌ", "رَسُولُ الرَّحْمَةِ", "قَوِيٌّ", "حَفِيٌّ", 
-  "مَأْمُونٌ", "مَعْلُومٌ", "حَقٌّ", "مُبِينٌ", "مُطِيعٌ", 
-  "أَوَّلٌ", "آخِرٌ", "ظَاهِرٌ", "بَاطِنٌ", "يَتِيمٌ", 
-  "كَرِيمٌ", "حَكِيمٌ", "سَيِّدٌ", "سِرَاجٌ", "مُنِيرٌ", 
-  "مُحَرَّمٌ", "مُكَرَّمٌ", "مُبَشِّرٌ", "مُذَكِّرٌ", "مُطَهَّرٌ", 
-  "قَرِيبٌ", "خَلِيلٌ", "مَدْعُوٌّ", "جَوَّادٌ", "خَاتِمٌ", 
+  "مُحَمَّدٌ", "أَحْمَدٌ", "حَامِدٌ", "مَحْمُودٌ", "قَاسِمٌ",
+  "عَاقِبٌ", "فَاتِحٌ", "شَاهِدٌ", "حَاشِرٌ", "رَشِيدٌ",
+  "مَشْهُودٌ", "بَشِيرٌ", "نَذِيرٌ", "دَاعٍ", "شَافٍ",
+  "هَادٍ", "مَهْدٍ", "مَاحٍ", "مُنْجٍ", "نَاهٍ",
+  "رَسُولٌ", "نَبِيٌّ", "أُمِّيٌّ", "تِهَامِيٌّ", "هَاشِمِيٌّ",
+  "أَبْطَحِيٌّ", "عَزِيزٌ", "حَرِيصٌ عَلَيْكُمْ", "رَؤُوفٌ", "رَحِيمٌ",
+  "طَهَ", "مُجْتَبَى", "طسم", "مُرْتَضَى", "حم",
+  "مُصْطَفَى", "يٰس", "أَوْلَى", "مُزَّمِّلٌ", "وَلِيٌّ",
+  "مُدَّثِّرٌ", "مَتِينٌ", "مُصَدِّقٌ", "طَيِّبٌ", "نَاصِرٌ",
+  "مَنْصُورٌ", "مِصْبَاحٌ", "آمِرٌ", "حِجَازِيٌّ", "نَزَارِيٌّ",
+  "قُرَيْشِيٌّ", "مُضَرِيٌّ", "نَبِيُّ التَّوْبَةِ", "حَافِظٌ", "كَامِلٌ",
+  "صَادِقٌ", "أَمِينٌ", "عَبْدُ اللهِ", "كَلِيمُ اللهِ", "حَبِيبُ اللهِ",
+  "نَجِيُّ اللهِ", "صَفِيُّ اللهِ", "خَاتَمُ الْأَنْبِيَاءِ", "حَسِيبٌ", "مُجِيبٌ",
+  "شَكُورٌ", "مُقْتَصِدٌ", "رَسُولُ الرَّحْمَةِ", "قَوِيٌّ", "حَفِيٌّ",
+  "مَأْمُونٌ", "مَعْلُومٌ", "حَقٌّ", "مُبِينٌ", "مُطِيعٌ",
+  "أَوَّلٌ", "آخِرٌ", "ظَاهِرٌ", "بَاطِنٌ", "يَتِيمٌ",
+  "كَرِيمٌ", "حَكِيمٌ", "سَيِّدٌ", "سِرَاجٌ", "مُنِيرٌ",
+  "مُحَرَّمٌ", "مُكَرَّمٌ", "مُبَشِّرٌ", "مُذَكِّرٌ", "مُطَهَّرٌ",
+  "قَرِيبٌ", "خَلِيلٌ", "مَدْعُوٌّ", "جَوَّادٌ", "خَاتِمٌ",
   "عَادِلٌ", "شَهِيرٌ", "شَاهِدٌ", "رَسُولُ الْمَلَاحِمِ"
 ];
-List<String> asmaunNabiEnglish=['Highly Praised', 'Most Commendable', 'The Praiser', 'The Praised', 'The Distributor',
+
+List<String> asmaunNabiEnglish = [
+  'Highly Praised', 'Most Commendable', 'The Praiser', 'The Praised', 'The Distributor',
   'The Successor', 'The Opener', 'The Witness', 'The Gatherer', 'The Rightly Guided',
   'The Witnessed', 'Bringer of Glad Tidings', 'The Warner', 'The Caller', 'The Healer',
   'The Guide', 'The Guided One', 'The Eraser (of Disbelief)', 'The Savior', 'The Forbidder',
@@ -50,138 +53,137 @@ List<String> asmaunNabiEnglish=['Highly Praised', 'Most Commendable', 'The Prais
   'The Generous', 'The Wise', 'The Master', 'The Lamp', 'The Radiant',
   'The Immune/Forbidden', 'The Honored', 'The Bringer of Good News', 'The Reminder', 'The Purified',
   'The Near', 'The Intimate Friend', 'The Called Upon', 'The Magnanimous', 'The Seal',
-  'The Just', 'The Famous', 'The Witnessing', 'The Messenger of Battles'];
+  'The Just', 'The Famous', 'The Witnessing', 'The Messenger of Battles'
+];
 
-  final total = asmaunNabiArabic.length;
+final total = asmaunNabiArabic.length;
 
 class _AsmaunNabiState extends State<AsmaunNabi> {
-    int getCrossAxisCount(double width) {
+  int getCrossAxisCount(double width) {
     if (width < 300) return 2;
     if (width < 600) return 3;
     if (width < 1200) return 6;
     return 11;
   }
+
   late AudioPlayer audioplayer;
-  IconData playpausebutton= Icons.play_circle;
+  IconData playpausebutton = Icons.play_circle;
+  bool isplaying = false;
 
-bool isplaying =false;
+  Future<void> loadAudio() async {
+    try {
+      await audioplayer.setAsset('assets/Rasool-names.mp3', preload: false);
+    } catch (e) {
+      debugPrint(e.toString());
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Unable to load audio. Please check your connection.")),
+      );
+    }
+  }
 
-Future<void> loadAudio() async{
-try{
-     await  audioplayer.setAsset('assets/Rasool-names.mp3', preload: false);
-
-}
-catch (e) {
-  debugPrint(e.toString());
-   if(!mounted) return ;
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(content: Text("Unable to load audio. Please check your connection.")),
-  );
-}
-}
-
- 
   @override
   void initState() {
-   super.initState();
+    super.initState();
     audioplayer = AudioPlayer();
-    WidgetsBinding.instance.addPostFrameCallback((_){
-    loadAudio();
 
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      loadAudio();
     });
   }
- Future<void> toggleAudioPlayer() async{
 
-  try{
-if(isplaying){
-setState((){
-isplaying=false;
-   playpausebutton= Icons.play_circle;
-
-});
-await audioplayer.pause();
-
-}
-else{
-
-setState((){
-  isplaying=true;
-     playpausebutton= Icons.pause_circle;
-
-});
-await audioplayer.play();
-}
-  }
- catch (e) {
-  debugPrint(e.toString());
-   if(!mounted) return ;
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(content: Text("Unable to play audio. Please check your connection.")),
-  );
-}
+  Future<void> toggleAudioPlayer() async {
+    try {
+      if (isplaying) {
+        setState(() {
+          isplaying = false;
+          playpausebutton = Icons.play_circle;
+        });
+        await audioplayer.pause();
+      } else {
+        setState(() {
+          isplaying = true;
+          playpausebutton = Icons.pause_circle;
+        });
+        await audioplayer.play();
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Unable to play audio. Please check your connection.")),
+      );
+    }
   }
 
-@override
-void dispose(){
-   audioplayer.stop();
-   audioplayer.dispose();
-  super.dispose();
-}
+  @override
+  void dispose() {
+    audioplayer.stop();
+    audioplayer.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-        double screenWidth = MediaQuery.of(context).size.width;
+    const Color primaryPurple = Color(0xFF672CBC);
+    const Color textDark = Color(0xFF240F4F);
+    const Color secondaryGrey = Color(0xFF8789A3);
+
+    double screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
-      
-     backgroundColor: const Color(0xFFF0EDE8),
+      backgroundColor: Colors.white,
       body: Column(
         children: [
-      
-       
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               children: [
                 Text(
-                 ' أَسْمَاءُ النَّبِيِّ ﷺ',
+                  'أَسْمَاءُ النَّبِيِّ ﷺ',
                   textDirection: TextDirection.rtl,
                   style: GoogleFonts.amiriQuran(
                     fontSize: 24,
-                    color: const Color(0xFF550000),
+                    color: textDark,
                     height: 1.6,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   '99 Names of Rasool ﷺ',
-                  style: GoogleFonts.amiriQuran(
+                  style: GoogleFonts.poppins(
                     fontSize: 13,
-                    color: const Color(0xFF8B6914),
+                    color: secondaryGrey,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 const SizedBox(height: 10),
-              
                 Row(
                   children: [
-                    Expanded(child: Container(height: 0.8,
-                        color: const Color(0xFF8B6914).withValues(alpha:0.35))),
+                    Expanded(
+                        child: Container(
+                            height: 0.8,
+                            color: secondaryGrey.withValues(alpha: 0.2))),
                     const SizedBox(width: 8),
                     Container(
-                      width: 5, height: 5,
+                      width: 5,
+                      height: 5,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFF8B6914).withValues(alpha:0.5),
+                        color: secondaryGrey.withValues(alpha: 0.4),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Expanded(child: Container(height: 0.8,
-                        color: const Color(0xFF8B6914).withValues(alpha:0.35))),
+                    Expanded(
+                        child: Container(
+                            height: 0.8,
+                            color: secondaryGrey.withValues(alpha: 0.2))),
                   ],
                 ),
               ],
             ),
           ),
-      
-       
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(12.0),
@@ -196,21 +198,35 @@ void dispose(){
                     childAspectRatio: 0.85,
                   ),
                   itemBuilder: (context, index) {
-                    
                     String english = asmaunNabiEnglish[index];
-                      String arabic = asmaunNabiArabic[index];
+                    String arabic = asmaunNabiArabic[index];
                     return NameCard(index: index, arabic: arabic, english: english);
                   },
                 ),
               ),
             ),
           ),
-            Container(
-          width: double.infinity,
-          height:50,
-          color:Color(0xFF550000),
-          child: IconButton(onPressed: toggleAudioPlayer, icon: Icon(playpausebutton, color: Colors.white,  size: 25)),
-        )
+          Container(
+            width: double.infinity,
+            height: 70,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, -2),
+                )
+              ],
+            ),
+            child: IconButton(
+                onPressed: toggleAudioPlayer,
+                icon: Icon(
+                  playpausebutton,
+                  color: primaryPurple,
+                  size: 45,
+                )),
+          ),
         ],
       ),
     );

@@ -11,7 +11,7 @@ class JuzzListScreen extends StatefulWidget {
 
 class _JuzzListScreenState extends State<JuzzListScreen> {
   final TextEditingController _searchController = TextEditingController();
-  
+
   final List<String> arabicJuzz = [
     "آلم", "سَيَقُولُ", "تِلْكَ ٱلْرُّسُلُ", "لَنْ تَنَالُوْ",
     "وَٱلْمُحْصَنَاتُ", "لَا يُحِبُّ ٱللهُ", "وَإِذَا سَمِعُوا",
@@ -50,56 +50,58 @@ class _JuzzListScreenState extends State<JuzzListScreen> {
       if (query.isEmpty) {
         _filteredJuzIndices = List.generate(30, (index) => index);
       } else {
-        _filteredJuzIndices = List.generate(30, (index) => index)
-            .where((index) {
-              final String english = englishJuzz[index].toLowerCase();
-              final String arabic = arabicJuzz[index];
-              final String juzNum = (index + 1).toString();
-              final String input = query.toLowerCase();
+        _filteredJuzIndices = List.generate(30, (index) => index).where((index) {
+          final String english = englishJuzz[index].toLowerCase();
+          final String arabic = arabicJuzz[index];
+          final String juzNum = (index + 1).toString();
+          final String input = query.toLowerCase();
 
-              return english.contains(input) || 
-                     arabic.contains(input) || 
-                     juzNum.contains(input);
-            })
-            .toList();
+          return english.contains(input) ||
+              arabic.contains(input) ||
+              juzNum.contains(input);
+        }).toList();
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    const Color primaryPurple = Color(0xFF672CBC);
+    const Color textDark = Colors.black;
+    const Color secondaryGrey = Color(0xFF8789A3);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF0EDE8),
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF0EDE8),
+        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Color(0xFF550000)),
+        iconTheme: const IconThemeData(color: secondaryGrey),
         title: Container(
           height: 45,
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFF8B6914).withValues(alpha:0.2)),
+            border: Border.all(color: secondaryGrey.withValues(alpha: 0.2)),
           ),
           child: TextField(
             controller: _searchController,
             onChanged: _filterJuz,
             textAlignVertical: TextAlignVertical.center,
-            style: const TextStyle(color: Color(0xFF550000)),
+            style: const TextStyle(color: textDark),
             decoration: InputDecoration(
               contentPadding: EdgeInsets.zero,
               hintText: "Search Para...",
-              hintStyle: TextStyle(color: const Color(0xFF550000).withValues(alpha:0.4)),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFF550000)),
-              suffixIcon: _searchController.text.isNotEmpty 
-                ? IconButton(
-                    icon: const Icon(Icons.close, color: Color(0xFF550000), size: 20),
-                    onPressed: () {
-                      _searchController.clear();
-                      _filterJuz('');
-                    },
-                  ) 
-                : null,
+              hintStyle: TextStyle(color: secondaryGrey.withValues(alpha: 0.4)),
+              prefixIcon: const Icon(Icons.search, color: secondaryGrey),
+              suffixIcon: _searchController.text.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.close, color: secondaryGrey, size: 20),
+                      onPressed: () {
+                        _searchController.clear();
+                        _filterJuz('');
+                      },
+                    )
+                  : null,
               border: InputBorder.none,
             ),
           ),
@@ -126,31 +128,25 @@ class _JuzzListScreenState extends State<JuzzListScreen> {
               },
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFAF7F2),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: const Color(0xFF8B6914).withValues(alpha:0.25),
+                    color: secondaryGrey.withValues(alpha: 0.1),
                     width: 1,
                   ),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 child: Row(
                   children: [
-                    Container(
-                      width: 42,
-                      height: 42,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(0xFF550000),
-                      ),
-                      child: Center(
-                        child: Text(
-                          '$juzNumber',
-                          style: GoogleFonts.figtree(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
+                    CircleAvatar(
+                      backgroundColor: primaryPurple.withValues(alpha: 0.1),
+                      radius: 21,
+                      child: Text(
+                        '$juzNumber',
+                        style: GoogleFonts.poppins(
+                          color: primaryPurple,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
@@ -164,15 +160,16 @@ class _JuzzListScreenState extends State<JuzzListScreen> {
                             textDirection: TextDirection.rtl,
                             style: GoogleFonts.amiriQuran(
                               fontSize: 18,
-                              color: const Color(0xFF550000),
+                              color: textDark,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             englishJuzz[actualIndex],
-                            style: GoogleFonts.amiriQuran(
+                            style: GoogleFonts.poppins(
                               fontSize: 12,
-                              color: const Color(0xFF5A4A3A),
+                              color: secondaryGrey,
                             ),
                           ),
                         ],
@@ -181,7 +178,7 @@ class _JuzzListScreenState extends State<JuzzListScreen> {
                     Container(
                       width: 1,
                       height: 36,
-                      color: const Color(0xFF8B6914).withValues(alpha:0.25),
+                      color: secondaryGrey.withValues(alpha: 0.1),
                       margin: const EdgeInsets.symmetric(horizontal: 12),
                     ),
                     Column(
@@ -192,17 +189,17 @@ class _JuzzListScreenState extends State<JuzzListScreen> {
                           textDirection: TextDirection.rtl,
                           style: GoogleFonts.amiriQuran(
                             fontSize: 12,
-                            color: const Color(0xFF8B6914),
+                            color: secondaryGrey,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           '$juzNumber',
                           textDirection: TextDirection.rtl,
-                          style: GoogleFonts.amiriQuran(
+                          style: GoogleFonts.poppins(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF8B6914),
+                            color: primaryPurple,
                           ),
                         ),
                       ],

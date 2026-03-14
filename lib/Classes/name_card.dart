@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 class NameCard extends StatefulWidget {
   final String arabic;
-    final String english;
-        final int index;
-  const NameCard({super.key, required this.index,required this.arabic, required this.english});
+  final String english;
+  final int index;
+  const NameCard({super.key, required this.index, required this.arabic, required this.english});
 
   @override
   State<NameCard> createState() => NameCardState();
@@ -36,7 +37,13 @@ class NameCardState extends State<NameCard>
 
   @override
   Widget build(BuildContext context) {
-   final int number= widget.index+1;
+    const Color primaryPurple = Color(0xFF672CBC);
+    const Color textDark = Colors.black;
+    const Color secondaryGrey = Color(0xFF8789A3);
+    // Light purple shade for the background
+    final Color lightPurpleBg = primaryPurple.withValues(alpha: 0.05);
+
+    final int number = widget.index + 1;
     final String arabicName = widget.arabic;
     final String englishName = widget.english;
 
@@ -57,15 +64,15 @@ class NameCardState extends State<NameCard>
         scale: _scaleAnim,
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFFF0EDE8),
-            borderRadius: BorderRadius.circular(8),
+            color: _pressed ? primaryPurple.withValues(alpha: 0.1) : lightPurpleBg,
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: const Color(0xFF8B6914).withValues(alpha:0.5),
+              color: primaryPurple.withValues(alpha: 0.15),
               width: 1.2,
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF8B6914).withValues(alpha:_pressed ? 0.05 : 0.12),
+                color: primaryPurple.withValues(alpha: _pressed ? 0.02 : 0.05),
                 blurRadius: _pressed ? 2 : 8,
                 offset: const Offset(0, 3),
               ),
@@ -81,33 +88,32 @@ class NameCardState extends State<NameCard>
                   height: 22,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
+                    color: Colors.white,
                     border: Border.all(
-                      color: const Color(0xFF8B6914).withValues(alpha:0.5),
+                      color: primaryPurple.withValues(alpha: 0.2),
                       width: 1,
                     ),
                   ),
                   child: Center(
                     child: Text(
                       '$number',
-                      style: GoogleFonts.amiriQuran(
+                      style: GoogleFonts.poppins(
                         fontSize: 10,
-                        color: const Color(0xFF8B6914),
+                        fontWeight: FontWeight.bold,
+                        color: primaryPurple,
                       ),
                     ),
                   ),
                 ),
               ),
-
-           
               Center(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                
                       FittedBox(
-                         fit: BoxFit.scaleDown,
+                        fit: BoxFit.scaleDown,
                         child: Text(
                           arabicName,
                           textAlign: TextAlign.center,
@@ -115,21 +121,18 @@ class NameCardState extends State<NameCard>
                           style: GoogleFonts.amiriQuran(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF550000),
+                            color: textDark,
                             height: 1.6,
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 6),
-
-                 
                       Row(
                         children: [
                           Expanded(
                             child: Container(
                               height: 0.7,
-                              color: const Color(0xFF8B6914).withValues(alpha:0.35),
+                              color: primaryPurple.withValues(alpha: 0.1),
                             ),
                           ),
                           Padding(
@@ -139,30 +142,28 @@ class NameCardState extends State<NameCard>
                               height: 4,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: const Color(0xFF8B6914).withValues(alpha:0.5),
+                                color: primaryPurple.withValues(alpha: 0.3),
                               ),
                             ),
                           ),
                           Expanded(
                             child: Container(
                               height: 0.7,
-                              color: const Color(0xFF8B6914).withValues(alpha:0.35),
+                              color: primaryPurple.withValues(alpha: 0.1),
                             ),
                           ),
                         ],
                       ),
-
                       const SizedBox(height: 6),
-
-               
                       FittedBox(
-                         fit: BoxFit.scaleDown,
+                        fit: BoxFit.scaleDown,
                         child: Text(
                           englishName,
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.amiriQuran(
+                          style: GoogleFonts.poppins(
                             fontSize: 11,
-                            color: const Color(0xFF5A4A3A),
+                            fontWeight: FontWeight.w500,
+                            color: secondaryGrey,
                             height: 1.4,
                           ),
                         ),

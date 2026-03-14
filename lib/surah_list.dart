@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quran/quran.dart' as quran;
-import 'package:quran_app/Database/bookmark_database.dart';
+import 'package:quran_app/Database/bookmark_instance.dart';
 import 'package:quran_app/Surah.dart';
 
 class SurahListScreen extends StatefulWidget {
@@ -10,17 +10,18 @@ class SurahListScreen extends StatefulWidget {
   @override
   State<SurahListScreen> createState() => _SurahListScreenState();
 }
-Bookmarkdatabase bookmarkDb = Bookmarkdatabase();
 
-void addBookmark(int surahNumber){
-  if(bookmarkDb.bookmarkSurahs.contains(surahNumber)){
-  bookmarkDb.bookmarkSurahs.remove(surahNumber);
-  }
-else{
+
+
+void addBookmark(int surahNumber) {
+  if (bookmarkDb.bookmarkSurahs.contains(surahNumber)) {
+    bookmarkDb.bookmarkSurahs.remove(surahNumber);
+  } else {
     bookmarkDb.bookmarkSurahs.add(surahNumber);
+  }
+  bookmarkDb.updateDatabase();
 }
-bookmarkDb.updateDatabase();
-}
+
 class _SurahListScreenState extends State<SurahListScreen> {
   final TextEditingController _searchController = TextEditingController();
   List<int> _filteredSurahNumbers = [];
@@ -28,6 +29,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   @override
   void initState() {
     super.initState();
+
     _filteredSurahNumbers = List.generate(114, (index) => index + 1);
     bookmarkDb.loadData();
   }
@@ -43,9 +45,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
               final String arabicName = quran.getSurahNameArabic(number);
               final String searchInput = query.toLowerCase();
 
-              return englishName.contains(searchInput) || 
-                     arabicName.contains(searchInput) ||
-                     number.toString().contains(searchInput);
+              return englishName.contains(searchInput) ||
+                  arabicName.contains(searchInput) ||
+                  number.toString().contains(searchInput);
             })
             .toList();
       }
@@ -54,38 +56,42 @@ class _SurahListScreenState extends State<SurahListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    const Color primaryPurple = Color(0xFF672CBC);
+    const Color textDark = Colors.black;
+    const Color secondaryGrey = Color(0xFF8789A3);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF0EDE8),
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF0EDE8),
+        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Color(0xFF550000)),
+        iconTheme: const IconThemeData(color: secondaryGrey),
         title: Container(
           height: 45,
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFF8B6914).withValues(alpha:0.2)),
+            border: Border.all(color: secondaryGrey.withValues(alpha: 0.2)),
           ),
           child: TextField(
             controller: _searchController,
             onChanged: _filterSurahs,
             textAlignVertical: TextAlignVertical.center,
-            style: const TextStyle(color: Color(0xFF550000)),
+            style: const TextStyle(color: textDark),
             decoration: InputDecoration(
               contentPadding: EdgeInsets.zero,
               hintText: "Search Surah...",
-              hintStyle: TextStyle(color: const Color(0xFF550000).withValues(alpha:0.4)),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFF550000)),
-              suffixIcon: _searchController.text.isNotEmpty 
-                ? IconButton(
-                    icon: const Icon(Icons.close, color: Color(0xFF550000), size: 20),
-                    onPressed: () {
-                      _searchController.clear();
-                      _filterSurahs('');
-                    },
-                  ) 
-                : null,
+              hintStyle: TextStyle(color: secondaryGrey.withValues(alpha: 0.4)),
+              prefixIcon: const Icon(Icons.search, color: secondaryGrey),
+              suffixIcon: _searchController.text.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.close, color: secondaryGrey, size: 20),
+                      onPressed: () {
+                        _searchController.clear();
+                        _filterSurahs('');
+                      },
+                    )
+                  : null,
               border: InputBorder.none,
             ),
           ),
@@ -108,76 +114,76 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   MaterialPageRoute(
                     builder: (context) => SurahScreen(index: surahNumber - 1),
                   ),
-                );
+                ).then((_) =>    setState(() {}));
+             
               },
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFAF7F2),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: const Color(0xFF8B6914).withValues(alpha:0.25),
+                    color: secondaryGrey.withValues(alpha: 0.1),
                     width: 1,
                   ),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 child: Row(
                   children: [
-                    Container(
-                      width: 42,
-                      height: 42,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(0xFF550000),
-                      ),
-                      child: Center(
-                        child: Text(
-                          '$surahNumber',
-                          style: GoogleFonts.figtree(color: Colors.white, fontWeight: FontWeight.bold),
-                        ),
+                  
+                    CircleAvatar(
+                      backgroundColor: primaryPurple.withValues(alpha: 0.1),
+                      radius: 18,
+                      child: Text(
+                        surahNumber.toString(),
+                        style: GoogleFonts.poppins(color: primaryPurple, fontSize: 12, fontWeight: FontWeight.bold),
                       ),
                     ),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 12),
+                 
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            quran.getSurahNameArabic(surahNumber),
-                            style: GoogleFonts.amiriQuran(fontSize: 18, color: const Color(0xFF550000)),
+                            quran.getSurahNameEnglish(surahNumber),
+                            style: GoogleFonts.poppins(color: textDark, fontWeight: FontWeight.w600, fontSize: 14),
                           ),
                           Text(
-                            quran.getSurahNameEnglish(surahNumber),
-                            style: GoogleFonts.amiriQuran(fontSize: 12, color: const Color(0xFF5A4A3A)),
+                            "${isMakki ? 'MAKKAH' : 'MADINAH'} • ${quran.getVerseCount(surahNumber)} VERSES",
+                            style: GoogleFonts.poppins(color: secondaryGrey, fontSize: 11),
                           ),
                         ],
                       ),
                     ),
-     
+                 
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text('${quran.getVerseCount(surahNumber)} آیات', style: GoogleFonts.amiriQuran(fontSize: 12, color: const Color(0xFF8B6914))),
-                        Text(isMakki ? 'مکیّہ' : 'مدنیّہ', style: GoogleFonts.amiriQuran(fontSize: 11, color: const Color(0xFF8B6914))),
+                        Text(
+                          quran.getSurahNameArabic(surahNumber),
+                          style: GoogleFonts.amiriQuran(
+                            color: Color(0xFF240F4F),
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(width: 12),
-GestureDetector(
-  onTap: () {}, 
-  child: IconButton(
-    onPressed: () {
-      addBookmark(surahNumber); 
-      setState(() {}); 
-    },
-    icon: Icon(
-      bookmarkDb.bookmarkSurahs.contains(surahNumber) 
-          ? Icons.bookmark 
-          : Icons.bookmark_border,
-      color: const Color(0xFF550000),
-      size: 20,
-    ),
-  ),
-),
-
+                
+                    IconButton(
+                      onPressed: () {
+                        addBookmark(surahNumber);
+                        setState(() {});
+                      },
+                      icon: Icon(
+                        bookmarkDb.bookmarkSurahs.contains(surahNumber)
+                            ? Icons.bookmark
+                            : Icons.bookmark_border,
+                        color: primaryPurple,
+                        size: 20,
+                      ),
+                    ),
                   ],
                 ),
               ),
